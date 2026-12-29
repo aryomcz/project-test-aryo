@@ -26,9 +26,9 @@ export function Button({
     <button
       type={type}
       className={cn(
-        "inline-flex items-center justify-center gap-2 font-medium transition-colors duration-200",
+        "inline-flex cursor-pointer items-center justify-center gap-2 font-medium transition-colors duration-200",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6600]/60 focus-visible:ring-offset-2",
-        "disabled:pointer-events-none disabled:opacity-45",
+        "disabled:cursor-not-allowed disabled:opacity-45",
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],
         className

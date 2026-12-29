@@ -173,11 +173,3 @@ npm run lint     # Cek ESLint
 npm run build    # Build produksi
 npm run start    # Jalankan hasil build produksi
 ```
-
-## Checklist Sebelum Push ke GitLab & Deploy Vercel
-
-- Pastikan tidak ada file sisa yang tidak perlu di folder `public/` sebelum di-commit.
-- Jalankan `npm run lint` dan `npm run build` di lokal untuk memastikan build produksi aman (matikan dulu `npm run dev` sebelum `npm run build` supaya cache `.next` tidak bentrok di Windows).
-- Push source code ke repository GitLab dengan akses yang bisa dibuka reviewer.
-- Import repository ke Vercel (preset Next.js terdeteksi otomatis, tanpa konfigurasi tambahan yang rumit).
-- Setelah live, cek tautan Vercel dan GitLab lewat mode incognito, lalu isi kedua link tersebut di bagian atas README ini.

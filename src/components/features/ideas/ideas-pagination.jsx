@@ -36,7 +36,7 @@ export function IdeasPagination({
   const isLast = currentPage >= lastPage;
 
   const navBtnClasses =
-    "inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#222222] transition-colors hover:bg-neutral-100 hover:text-[#FF6600] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6600]/60 disabled:pointer-events-none disabled:text-neutral-300";
+    "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#222222] transition-colors hover:bg-neutral-100 hover:text-[#FF6600] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6600]/60 disabled:cursor-not-allowed disabled:text-neutral-300 disabled:hover:bg-transparent disabled:hover:text-neutral-300";
 
   return (
     <nav
@@ -74,8 +74,8 @@ export function IdeasPagination({
             disabled={isLoading && !isActive}
             onClick={() => onPageChange(pageNumber)}
             className={cn(
-              "inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-2.5 text-sm font-medium transition-colors",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6600]/60",
+              "inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-lg px-2.5 text-sm font-medium transition-colors",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6600]/60 disabled:cursor-not-allowed",
               isActive
                 ? "bg-[#FF6600] text-white shadow-sm"
                 : "text-[#222222] hover:bg-neutral-100 hover:text-[#FF6600]"
