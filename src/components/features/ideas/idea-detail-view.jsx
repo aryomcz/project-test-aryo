@@ -72,7 +72,7 @@ export function IdeaDetailView({ idea }) {
         />
       </figure>
 
-      {/* Content HTML is sanitized server-side in idea.service.js */}
+      {/* Content HTML is sanitized server-side in idea.server.js */}
       <div
         className="idea-prose mt-10"
         dangerouslySetInnerHTML={{ __html: idea.content }}

@@ -1,16 +1,8 @@
 import axios from "axios";
-import { API_TIMEOUT_MS, SUITMEDIA_API_BASE_URL } from "@/lib/constants";
+import { API_TIMEOUT_MS } from "@/lib/constants";
 
 export const apiClient = axios.create({
   baseURL: "/api",
-  timeout: API_TIMEOUT_MS,
-  headers: {
-    Accept: "application/json",
-  },
-});
-
-export const suitmediaClient = axios.create({
-  baseURL: SUITMEDIA_API_BASE_URL,
   timeout: API_TIMEOUT_MS,
   headers: {
     Accept: "application/json",

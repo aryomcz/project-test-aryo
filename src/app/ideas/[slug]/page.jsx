@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { IdeaDetailSkeleton } from "@/components/features/ideas/idea-detail-skeleton";
 import { IdeaDetailView } from "@/components/features/ideas/idea-detail-view";
 import { isValidSlug } from "@/lib/utils";
-import { getCachedUpstreamIdeaBySlug } from "@/services/idea.service";
+import { getCachedUpstreamIdeaBySlug } from "@/services/idea.server";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;

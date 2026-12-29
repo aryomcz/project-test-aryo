@@ -55,9 +55,9 @@ Semua request ke backend Suitmedia (`https://suitmedia-backend.suitdev.com/api`)
 | `GET /api/ideas` | Proxy daftar artikel (menerima `page`/`size` atau `page[number]`/`page[size]`, serta `sort`), dilengkapi header `Cache-Control`. |
 | `GET /api/ideas/[slug]` | Proxy detail artikel berdasarkan `slug` (validasi format slug, mengembalikan `400` jika tidak valid dan `404` jika tidak ditemukan). |
 
-Pemisahan instance Axios ada di `src/lib/axios.js`:
-- `apiClient` (client-side, `baseURL: "/api"`): dipakai di `src/services/idea.service.js` dan hook `src/hooks/use-ideas-filter.js` dengan `AbortController` agar request lama batal otomatis kalau user cepat-cepat ganti filter.
-- `suitmediaClient` (server-side): dipakai oleh Route Handler dengan header default `Accept: application/json` dan timeout `15 detik`.
+Pemisahan instance Axios ada di `src/lib/axios.js` dan `src/lib/suitmedia-client.js`:
+- `apiClient` (`src/lib/axios.js`, client-side, `baseURL: "/api"`): dipakai di `src/services/idea.service.js` dan hook `src/hooks/use-ideas-filter.js` dengan `AbortController` agar request lama batal otomatis kalau user cepat-cepat ganti filter.
+- `suitmediaClient` (`src/lib/suitmedia-client.js`, server-only): dipakai oleh `src/services/idea.server.js` dan Route Handler dengan base URL dari env `SUITMEDIA_API_BASE_URL` (tidak masuk ke bundle browser), header default `Accept: application/json`, dan timeout `15 detik`.
 
 Optimasi payload:
 - Di endpoint list `/api/ideas`, field HTML `content` yang cukup besar dihapus setelah URL gambar fallback diekstrak di server. Field `content` yang sudah disanitasi hanya dikirim di halaman detail `/api/ideas/[slug]`.
@@ -129,12 +129,14 @@ src/
     use-ideas-filter.js           # Sinkronisasi URL query & fetch Axios + AbortController
     use-scroll-header.js          # Deteksi arah scroll header (passive listener)
   lib/
-    axios.js                      # Instance Axios apiClient & suitmediaClient
+    axios.js                      # Instance Axios client (apiClient)
     constants.js                  # Opsi size, sort, timeout, path default
     sanitize.js                   # Sanitasi URL banner & HTML konten artikel
+    suitmedia-client.js           # Instance Axios server-only (baca env SUITMEDIA_API_BASE_URL)
     utils.js                      # Helper normalisasi query, format tanggal, fallback gambar, pagination
   services/
-    idea.service.js               # Service layer Axios (client & upstream server)
+    idea.server.js                # Service upstream server-only (fetch API Suitmedia & React.cache)
+    idea.service.js               # Service client (panggil proxy internal /api)
 ```
 
 ## Cara Menjalankan di Lokal
@@ -144,11 +146,15 @@ src/
    ```bash
    npm install
    ```
-3. Jalankan server development:
+3. Salin `.env.example` menjadi `.env.local` (opsional, ada default fallback ke URL API Suitmedia):
+   ```bash
+   cp .env.example .env.local
+   ```
+4. Jalankan server development:
    ```bash
    npm run dev
    ```
-4. Buka `http://localhost:3000` di browser (otomatis diarahkan ke `/ideas`).
+5. Buka `http://localhost:3000` di browser (otomatis diarahkan ke `/ideas`).
 
 Perintah lain yang tersedia:
 ```bash

@@ -2,7 +2,7 @@ import axios from "axios";
 import { NextResponse } from "next/server";
 import { getAxiosErrorMessage } from "@/lib/axios";
 import { normalizePage, normalizePageSize, normalizeSort } from "@/lib/utils";
-import { fetchUpstreamIdeas } from "@/services/idea.service";
+import { fetchUpstreamIdeas } from "@/services/idea.server";
 
 export async function GET(request) {
   const searchParams = request.nextUrl.searchParams;

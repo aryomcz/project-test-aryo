@@ -1,4 +1,3 @@
-export const SUITMEDIA_API_BASE_URL = "https://suitmedia-backend.suitdev.com/api";
 export const API_TIMEOUT_MS = 15_000;
 
 export const DEFAULT_PAGE = 1;

@@ -2,7 +2,7 @@ import axios from "axios";
 import { NextResponse } from "next/server";
 import { getAxiosErrorMessage } from "@/lib/axios";
 import { isValidSlug } from "@/lib/utils";
-import { fetchUpstreamIdeaBySlug } from "@/services/idea.service";
+import { fetchUpstreamIdeaBySlug } from "@/services/idea.server";
 
 export async function GET(_request, { params }) {
   const { slug } = await params;
