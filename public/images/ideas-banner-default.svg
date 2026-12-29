@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" width="1600" height="640" role="img" aria-label="Suitmedia Ideas Banner background">
+  <defs>
+    <linearGradient id="slateBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3F4247" />
+      <stop offset="50%" stop-color="#4A4E54" />
+      <stop offset="100%" stop-color="#34373B" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.22" />
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="640" fill="url(#slateBg)" />
+  <rect width="1600" height="640" fill="url(#glow)" />
+  <g fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="82" y="88" width="180" height="110" rx="10" transform="rotate(-6 172 143)" />
+    <path d="M110 130 H230 M110 156 H195" />
+    <path d="M295 150 L365 110 M355 104 L367 110 L361 122" />
+    <circle cx="425" cy="145" r="36" />
+    <path d="M407 145 H443 M425 127 V163" />
+    <path d="M90 380 Q180 310 270 380 T450 380" stroke-dasharray="6 8" />
+    <circle cx="215" cy="445" r="46" />
+    <circle cx="215" cy="445" r="24" />
+    <path d="M280 430 L345 430 L345 495 L280 495 Z" />
+    <path d="M292 478 L314 452 L334 472" />
+    <rect x="650" y="90" width="300" height="90" rx="12" stroke-opacity="0.1" />
+    <path d="M685 135 H760 M780 135 H855 M875 135 H915" stroke-opacity="0.1" />
+    <circle cx="1165" cy="145" r="52" />
+    <path d="M1135 145 L1195 145 M1165 115 L1165 175" stroke-opacity="0.12" />
+    <path d="M1230 120 L1320 90 L1370 165 L1255 190 Z" />
+    <path d="M1395 115 H1515 M1395 140 H1485 M1395 165 H1500" />
+    <rect x="1150" y="330" width="210" height="145" rx="12" transform="rotate(5 1255 402)" />
+    <path d="M1185 380 Q1255 340 1320 390" />
+    <circle cx="1225" cy="422" r="14" />
+    <circle cx="1285" cy="422" r="14" />
+    <path d="M1405 320 L1475 290 L1525 365 L1455 395 Z" />
+    <path d="M520 460 C600 410 700 500 790 445" stroke-opacity="0.12" />
+    <path d="M860 465 C940 410 1030 495 1110 440" stroke-opacity="0.12" />
+  </g>
+  <g fill="#FFFFFF" fill-opacity="0.11" font-family="system-ui, -apple-system, sans-serif" font-weight="600" letter-spacing="3">
+    <text x="115" y="258" font-size="22" transform="rotate(-5 115 258)">DISCOVER</text>
+    <text x="370" y="310" font-size="20" transform="rotate(4 370 310)">IDEATE</text>
+    <text x="1185" y="275" font-size="24" transform="rotate(-4 1185 275)">CONCEPT</text>
+    <text x="1355" y="490" font-size="19" transform="rotate(-6 1355 490)">DESIGN</text>
+    <text x="130" y="545" font-size="20" transform="rotate(3 130 545)">IMPACT</text>
+  </g>
+  <g fill="#FF6600" fill-opacity="0.32">
+    <circle cx="365" cy="110" r="5" />
+    <circle cx="1165" cy="145" r="6" />
+    <circle cx="215" cy="445" r="5" />
+    <circle cx="1255" cy="340" r="5" />
+  </g>
+</svg>
