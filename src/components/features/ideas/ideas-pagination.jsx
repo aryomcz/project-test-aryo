@@ -1,0 +1,110 @@
+"use client";
+
+import {
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+} from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
+import { cn, getPaginationRange } from "@/lib/utils";
+
+const SKELETON_SLOTS = Array.from({ length: 7 }, (_, index) => index);
+
+export function IdeasPagination({
+  currentPage,
+  lastPage,
+  isLoading,
+  onPageChange,
+}) {
+  if (isLoading && lastPage <= 1) {
+    return (
+      <div className="mt-12 flex items-center justify-center gap-2">
+        {SKELETON_SLOTS.map((index) => (
+          <Skeleton key={index} className="h-9 w-9 rounded-lg" />
+        ))}
+      </div>
+    );
+  }
+
+  if (lastPage <= 1) {
+    return null;
+  }
+
+  const pages = getPaginationRange(currentPage, lastPage, 5);
+  const isFirst = currentPage <= 1;
+  const isLast = currentPage >= lastPage;
+
+  const navBtnClasses =
+    "inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#222222] transition-colors hover:bg-neutral-100 hover:text-[#FF6600] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6600]/60 disabled:pointer-events-none disabled:text-neutral-300";
+
+  return (
+    <nav
+      aria-label="Pagination"
+      className="mt-12 flex flex-wrap items-center justify-center gap-1.5"
+    >
+      <button
+        type="button"
+        aria-label="First page"
+        disabled={isFirst || isLoading}
+        onClick={() => onPageChange(1)}
+        className={navBtnClasses}
+      >
+        <ChevronsLeft aria-hidden="true" className="h-4 w-4" />
+      </button>
+
+      <button
+        type="button"
+        aria-label="Previous page"
+        disabled={isFirst || isLoading}
+        onClick={() => onPageChange(currentPage - 1)}
+        className={navBtnClasses}
+      >
+        <ChevronLeft aria-hidden="true" className="h-4 w-4" />
+      </button>
+
+      {pages.map((pageNumber) => {
+        const isActive = pageNumber === currentPage;
+        return (
+          <button
+            key={pageNumber}
+            type="button"
+            aria-label={`Page ${pageNumber}`}
+            aria-current={isActive ? "page" : undefined}
+            disabled={isLoading && !isActive}
+            onClick={() => onPageChange(pageNumber)}
+            className={cn(
+              "inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-2.5 text-sm font-medium transition-colors",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6600]/60",
+              isActive
+                ? "bg-[#FF6600] text-white shadow-sm"
+                : "text-[#222222] hover:bg-neutral-100 hover:text-[#FF6600]"
+            )}
+          >
+            {pageNumber}
+          </button>
+        );
+      })}
+
+      <button
+        type="button"
+        aria-label="Next page"
+        disabled={isLast || isLoading}
+        onClick={() => onPageChange(currentPage + 1)}
+        className={navBtnClasses}
+      >
+        <ChevronRight aria-hidden="true" className="h-4 w-4" />
+      </button>
+
+      <button
+        type="button"
+        aria-label="Last page"
+        disabled={isLast || isLoading}
+        onClick={() => onPageChange(lastPage)}
+        className={navBtnClasses}
+      >
+        <ChevronsRight aria-hidden="true" className="h-4 w-4" />
+      </button>
+    </nav>
+  );
+}
