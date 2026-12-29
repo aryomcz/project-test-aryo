@@ -2,12 +2,13 @@
 
 Project tes teknis magang Frontend Developer di Suitmedia. Dibangun dengan Next.js 16 (App Router) dan JavaScript murni (`.js`/`.jsx` + JSDoc), mengambil data langsung dari API Suitmedia lewat proxy internal berbasis Axios.
 
-- **Live Demo (Vercel):** *(isi setelah deploy)*
-- **Repository (GitLab):** *(isi setelah push)*
+- **Live Demo (Vercel):** https://project-test-aryo.vercel.app
+- **Repository (GitLab):** https://gitlab.com/machfudzaryo/project-test-aryo
 
 ## Fitur Utama
 
 ### 1. Smart Fixed Header
+
 - Posisi `fixed` di bagian atas dengan warna solid `#FF6600` saat berada di atas halaman.
 - Otomatis menghilang ke atas ketika user scroll ke bawah, lalu muncul kembali dengan background sedikit transparan (`backdrop-blur`) saat scroll ke atas.
 - Menggunakan logo resmi Suitmedia (`/site-logo.webp`), lengkap dengan favicon (`/favicon.png`) dan apple icon (`/apple-icon.png`).
@@ -15,12 +16,14 @@ Project tes teknis magang Frontend Developer di Suitmedia. Dibangun dengan Next.
 - Tampilan mobile dilengkapi menu drawer yang bisa ditutup dengan klik di luar, klik menu, atau tombol `Escape`.
 
 ### 2. Banner CMS-Ready & Parallax
+
 - Area bawah banner dibuat miring secara otomatis memakai SVG overlay, jadi gambar persegi panjang apa pun bisa langsung dipakai tanpa perlu diedit miring dulu.
 - Efek parallax pakai `motion/react` (`useScroll` + `useTransform`): gambar latar bergerak lebih lambat, sementara teks tetap tajam dan meluncur masuk/keluar dari balik potongan miring putih di bagian bawah banner.
 - Mendukung `prefers-reduced-motion` secara otomatis lewat `<MotionConfig reducedMotion="user">`.
 - Konfigurasi banner terpusat di `src/config/banner.js` (bisa diatur dari env variable CMS maupun dicoba langsung lewat URL query `?bannerUrl=`).
 
 ### 3. Daftar Artikel Ideas & Persistensi State
+
 - Menampilkan status urutan item sesuai halaman aktif, contoh: `Showing 1 - 10 of 274`.
 - Dropdown custom bergaya shadcn/ui (lengkap dengan animasi, ikon centang, dan navigasi keyboard):
   - **Show per page:** `10`, `20`, `50`
@@ -30,6 +33,7 @@ Project tes teknis magang Frontend Developer di Suitmedia. Dibangun dengan Next.
 - Parameter query yang tidak valid (contoh: `?page=0&size=99&sort=ngasal`) dinormalisasi dengan aman ke nilai default.
 
 ### 4. Kartu Artikel, Skeleton Loading & Halaman Detail
+
 - Grid responsif: 4 kolom di desktop, 2 kolom di tablet, 1 kolom di mobile.
 - Semua thumbnail memakai rasio konsisten `4:3` (`aspect-[4/3]`, `object-cover`) dan `loading="lazy"`.
 - Judul artikel dibatasi maksimal 3 baris dengan ellipsis (`line-clamp-3`).
@@ -50,21 +54,25 @@ Project tes teknis magang Frontend Developer di Suitmedia. Dibangun dengan Next.
 
 Semua request ke backend Suitmedia (`https://suitmedia-backend.suitdev.com/api`) melewati Route Handler internal supaya aman dari masalah CORS dan parameter tetap tervalidasi:
 
-| Endpoint Internal | Fungsi |
-|-------------------|--------|
-| `GET /api/ideas` | Proxy daftar artikel (menerima `page`/`size` atau `page[number]`/`page[size]`, serta `sort`), dilengkapi header `Cache-Control`. |
+| Endpoint Internal       | Fungsi                                                                                                                               |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET /api/ideas`        | Proxy daftar artikel (menerima `page`/`size` atau `page[number]`/`page[size]`, serta `sort`), dilengkapi header `Cache-Control`.     |
 | `GET /api/ideas/[slug]` | Proxy detail artikel berdasarkan `slug` (validasi format slug, mengembalikan `400` jika tidak valid dan `404` jika tidak ditemukan). |
 
 Pemisahan instance Axios ada di `src/lib/axios.js` dan `src/lib/suitmedia-client.js`:
+
 - `apiClient` (`src/lib/axios.js`, client-side, `baseURL: "/api"`): dipakai di `src/services/idea.service.js` dan hook `src/hooks/use-ideas-filter.js` dengan `AbortController` agar request lama batal otomatis kalau user cepat-cepat ganti filter.
 - `suitmediaClient` (`src/lib/suitmedia-client.js`, server-only): dipakai oleh `src/services/idea.server.js` dan Route Handler dengan base URL dari env `SUITMEDIA_API_BASE_URL` (tidak masuk ke bundle browser), header default `Accept: application/json`, dan timeout `15 detik`.
 
 Optimasi payload:
+
 - Di endpoint list `/api/ideas`, field HTML `content` yang cukup besar dihapus setelah URL gambar fallback diekstrak di server. Field `content` yang sudah disanitasi hanya dikirim di halaman detail `/api/ideas/[slug]`.
 - Di halaman detail, `React.cache()` dipakai agar `generateMetadata` dan komponen halaman berbagi satu request upstream yang sama.
 
 ### Catatan Gambar `assets.suitdev.com` (HTTP 403)
+
 Saat pengujian langsung ke API Suitmedia, domain aset thumbnail `assets.suitdev.com` mengembalikan `HTTP 403 Forbidden (S3 AccessDenied)`. Supaya tidak ada kartu yang menampilkan ikon gambar rusak, aplikasi menerapkan fallback berjenjang:
+
 1. `medium_image[0].url`
 2. `small_image[0].url`
 3. URL `<img>` valid pertama yang ditemukan di isi HTML artikel (misalnya dari `suitmedia.static-assets.id`)
@@ -73,9 +81,11 @@ Saat pengujian langsung ke API Suitmedia, domain aset thumbnail `assets.suitdev.
 ## Cara Uji Ganti Gambar Banner (CMS-Ready)
 
 1. **Langsung lewat URL query** (tidak perlu ubah kode):
+
    ```text
    /ideas?bannerUrl=https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600
    ```
+
    Parameter `bannerUrl` divalidasi supaya hanya menerima protokol `http:`, `https:`, atau path lokal `/`. Input berbahaya seperti `javascript:alert(1)` otomatis ditolak dan kembali ke banner default.
 
 2. **Lewat environment variables** (tambahkan di `.env.local` atau pengaturan Vercel):
@@ -157,6 +167,7 @@ src/
 5. Buka `http://localhost:3000` di browser (otomatis diarahkan ke `/ideas`).
 
 Perintah lain yang tersedia:
+
 ```bash
 npm run lint     # Cek ESLint
 npm run build    # Build produksi
