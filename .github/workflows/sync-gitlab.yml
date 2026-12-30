@@ -1,0 +1,42 @@
+name: Sync to GitLab
+
+on:
+  push:
+    branches:
+      - '**'
+    tags:
+      - '**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-gitlab
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push branches and tags to GitLab
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          GITLAB_REPO: gitlab.com/machfudzaryo/project-test-aryo.git
+        run: |
+          if [ -z "$GITLAB_TOKEN" ]; then
+            echo "::error::Secret GITLAB_TOKEN belum diset. Buat GitLab Project/Personal Access Token (scope: write_repository) lalu tambahkan di GitHub Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+          git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*'
+          git symbolic-ref -d refs/remotes/origin/HEAD 2>/dev/null || true
+
+          GITLAB_URL="https://oauth2:${GITLAB_TOKEN}@${GITLAB_REPO}"
+          git push "$GITLAB_URL" 'refs/remotes/origin/*:refs/heads/*'
+          git push "$GITLAB_URL" --tags
