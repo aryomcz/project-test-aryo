@@ -11,9 +11,9 @@ const BANNER_SLANT_SVG = (
     viewBox="0 0 100 100"
     preserveAspectRatio="none"
     aria-hidden="true"
-    className="pointer-events-none absolute inset-x-0 -bottom-px z-20 block h-14 w-full sm:h-20 lg:h-28"
+    className="pointer-events-none absolute inset-x-0 bottom-0 z-20 block h-14 w-full sm:h-20 lg:h-28"
   >
-    <polygon points="0,100 100,0 100,100" fill="#FFFFFF" />
+    <polygon points="0,98 100,0 100,100 0,100" fill="#FFFFFF" />
   </svg>
 );
 
