@@ -34,9 +34,12 @@ export function IdeasExplorerSkeleton() {
       </div>
 
       {/* Pagination skeleton */}
-      <div className="mt-12 flex items-center justify-center gap-2">
+      <div className="mt-12 flex flex-nowrap items-center justify-center gap-1 sm:gap-1.5">
         {SKELETON_PAGES.map((index) => (
-          <Skeleton key={index} className="h-9 w-9 rounded-lg" />
+          <Skeleton
+            key={index}
+            className="h-8 w-8 shrink-0 rounded-lg sm:h-9 sm:w-9"
+          />
         ))}
       </div>
     </section>

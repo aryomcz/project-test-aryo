@@ -19,9 +19,12 @@ export function IdeasPagination({
 }) {
   if (isLoading && lastPage <= 1) {
     return (
-      <div className="mt-12 flex items-center justify-center gap-2">
+      <div className="mt-12 flex flex-nowrap items-center justify-center gap-1 sm:gap-1.5">
         {SKELETON_SLOTS.map((index) => (
-          <Skeleton key={index} className="h-9 w-9 rounded-lg" />
+          <Skeleton
+            key={index}
+            className="h-8 w-8 shrink-0 rounded-lg sm:h-9 sm:w-9"
+          />
         ))}
       </div>
     );
@@ -32,16 +35,17 @@ export function IdeasPagination({
   }
 
   const pages = getPaginationRange(currentPage, lastPage, 5);
+  const mobilePages = new Set(getPaginationRange(currentPage, lastPage, 3));
   const isFirst = currentPage <= 1;
   const isLast = currentPage >= lastPage;
 
   const navBtnClasses =
-    "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#222222] transition-colors hover:bg-neutral-100 hover:text-[#FF6600] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6600]/60 disabled:cursor-not-allowed disabled:text-neutral-300 disabled:hover:bg-transparent disabled:hover:text-neutral-300";
+    "inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#222222] transition-colors hover:bg-neutral-100 hover:text-[#FF6600] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6600]/60 disabled:cursor-not-allowed disabled:text-neutral-300 disabled:hover:bg-transparent disabled:hover:text-neutral-300 sm:h-9 sm:w-9";
 
   return (
     <nav
       aria-label="Pagination"
-      className="mt-12 flex flex-wrap items-center justify-center gap-1.5"
+      className="mt-12 flex flex-nowrap items-center justify-center gap-1 sm:gap-1.5"
     >
       <button
         type="button"
@@ -65,6 +69,7 @@ export function IdeasPagination({
 
       {pages.map((pageNumber) => {
         const isActive = pageNumber === currentPage;
+        const isVisibleOnMobile = mobilePages.has(pageNumber);
         return (
           <button
             key={pageNumber}
@@ -74,7 +79,8 @@ export function IdeasPagination({
             disabled={isLoading && !isActive}
             onClick={() => onPageChange(pageNumber)}
             className={cn(
-              "inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-lg px-2.5 text-sm font-medium transition-colors",
+              isVisibleOnMobile ? "inline-flex" : "hidden sm:inline-flex",
+              "h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg px-2 text-sm font-medium transition-colors sm:h-9 sm:min-w-9 sm:px-2.5",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6600]/60 disabled:cursor-not-allowed",
               isActive
                 ? "bg-[#FF6600] text-white shadow-sm"
